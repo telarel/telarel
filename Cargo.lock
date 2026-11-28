@@ -1740,7 +1740,6 @@ dependencies = [
  "telarel_common",
  "telarel_core",
  "telarel_plugin",
- "tokio",
 ]
 
 [[package]]
@@ -1818,7 +1817,6 @@ name = "telarel_plugin"
 version = "0.2.0"
 dependencies = [
  "oxc",
- "oxc_sourcemap",
  "telarel_common",
  "tokio",
 ]

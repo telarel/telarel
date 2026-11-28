@@ -32,6 +32,3 @@ default = ["ast_visit"]
 ast_visit = ["oxc/ast_visit"]
 semantic = ["oxc/semantic"]
 traverse = ["dep:oxc_traverse", "ast_visit", "semantic"]
-
-[dev-dependencies]
-tokio = { workspace = true, features = ["rt", "macros"] }

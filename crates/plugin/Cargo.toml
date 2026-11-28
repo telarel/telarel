@@ -22,5 +22,4 @@ telarel_common = { workspace = true }
 
 [dev-dependencies]
 oxc = { workspace = true, features = ["codegen"] }
-oxc_sourcemap = { workspace = true }
 tokio = { workspace = true, features = ["rt", "macros"] }
