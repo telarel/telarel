@@ -32,9 +32,13 @@ const pkg: PackageJson = JSON.parse(
 
 const platforms: ReadonlyArray<string> = pkg.napi.targets;
 
-await Fsp.mkdir(Path.resolve(pkgDir, Path.join("src", "binding")), {
-    recursive: true,
-});
+const artifactsDir: string = Path.resolve(pkgDir, "artifacts");
+
+const bindingDir: string = Path.resolve(pkgDir, Path.join("src", "binding"));
+
+await Fsp.rm(artifactsDir, { recursive: true, force: true });
+
+await Fsp.mkdir(bindingDir, { recursive: true });
 
 const napi: NapiCli = new NapiCli();
 
@@ -90,11 +94,11 @@ for (const platform of orderedTargets) {
         cwd: pkgDir,
         manifestPath: Path.join("..", "..", "Cargo.toml"),
         packageJsonPath: Path.join("package.json"),
-        outputDir: Path.join("artifacts"),
+        outputDir: artifactsDir,
         platform: true,
         jsPackageName: "@telarel/binding",
         jsBinding: Path.join("index.js"),
-        dts: Path.join("..", "src", "binding", "index.d.ts"),
+        dts: Path.join("index.d.ts"),
         esm: true,
         package: "telarel_binding",
         profile,
@@ -103,11 +107,15 @@ for (const platform of orderedTargets) {
     await buildTask;
 }
 
-const generatedBinding: string = Path.resolve(pkgDir, "artifacts", "index.js");
+await Fsp.copyFile(
+    Path.join(artifactsDir, "index.js"),
+    Path.join(bindingDir, "index.js"),
+);
 
-const localBinding: string = Path.resolve(pkgDir, "src", "binding", "index.js");
-
-await Fsp.copyFile(generatedBinding, localBinding);
+await Fsp.copyFile(
+    Path.join(artifactsDir, "index.d.ts"),
+    Path.join(bindingDir, "index.d.ts"),
+);
 
 consola.info("Moving artifacts into npm packages...");
 

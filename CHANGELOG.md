@@ -4,12 +4,17 @@
 
 #### Rust
 
+- change `napi` to `^3.16.3`
+- change `napi-build` to `^2.7.0`
+- change `napi-derive` to `^3.7.2`
 - change `oxc`, `oxc_compat`, `oxc_traverse`, and `oxc_transformer_plugins` to `~0.160.0`
 - change `oxc_estree_codec` to `~0.3.0`
 - change `oxc_sourcemap` to `^10.0.0`
 
 #### JavaScript
 
+- change `@emnapi/core`, `@emnapi/runtime`, and `emnapi` to `2.0.0-beta.5`
+- change `@napi-rs/cli` to `~3.11.1`
 - change `@oxc-project/runtime` to `0.160.0`
 - change `@oxc-project/types` to `0.160.0`
 - change `oxc-transform` to `0.160.0`

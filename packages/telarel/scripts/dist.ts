@@ -32,9 +32,13 @@ const pkg: PackageJson = JSON.parse(
 
 const platforms: ReadonlyArray<string> = pkg.napi.targets;
 
-await Fsp.mkdir(Path.resolve(pkgDir, Path.join("src", "binding")), {
-    recursive: true,
-});
+const artifactsDir: string = Path.resolve(pkgDir, "artifacts");
+
+const bindingDir: string = Path.resolve(pkgDir, Path.join("src", "binding"));
+
+await Fsp.rm(artifactsDir, { recursive: true, force: true });
+
+await Fsp.mkdir(bindingDir, { recursive: true });
 
 const napi: NapiCli = new NapiCli();
 
@@ -61,11 +65,11 @@ for (const platform of orderedPlatforms) {
         cwd: pkgDir,
         manifestPath: Path.join("..", "..", "Cargo.toml"),
         packageJsonPath: Path.join("package.json"),
-        outputDir: Path.join("artifacts"),
+        outputDir: artifactsDir,
         platform: true,
         jsPackageName: "@telarel/binding",
-        jsBinding: Path.join("..", "src", "binding", "index.js"),
-        dts: Path.join("..", "src", "binding", "index.d.ts"),
+        jsBinding: Path.join("index.js"),
+        dts: Path.join("index.d.ts"),
         esm: true,
         package: "telarel_binding",
         profile: isWasmTarget ? "release-wasm" : "release",
@@ -75,9 +79,18 @@ for (const platform of orderedPlatforms) {
     await buildTask;
 }
 
+await Fsp.copyFile(
+    Path.join(artifactsDir, "index.js"),
+    Path.join(bindingDir, "index.js"),
+);
+
+await Fsp.copyFile(
+    Path.join(artifactsDir, "index.d.ts"),
+    Path.join(bindingDir, "index.d.ts"),
+);
+
 const wasmArtifactPath: string = Path.join(
-    pkgDir,
-    "artifacts",
+    artifactsDir,
     "telarel.wasm32-wasi.wasm",
 );
 
@@ -169,7 +182,8 @@ const isStrayArtifact = (name: string): boolean =>
     name.endsWith(".wasi.cjs") ||
     name.endsWith(".wasi-browser.js") ||
     name.startsWith("wasi-worker") ||
-    name === "browser.js";
+    name === "browser.js" ||
+    name === "index.js";
 
 for (const file of await Fsp.readdir(pkgDir)) {
     if (isStrayArtifact(file)) {
