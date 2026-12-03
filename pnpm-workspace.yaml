@@ -19,7 +19,7 @@ overrides:
 
 catalogs:
     dep:
-        vite: ^8.4.0
+        vite: ^8.4.1
     test:
         vitest: ^5.1.2
 
