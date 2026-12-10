@@ -146,6 +146,10 @@ const stageNative = async (): Promise<void> => {
     }
 };
 
+// The staged worker imports its runtime with ESM, which ignores NODE_PATH.
+// The runtime packages are devDependencies of `packages/telarel`, so the
+// worker resolves them from that package's real node_modules; a synthetic
+// `dist/node_modules` link does not resolve through on Windows.
 const stageWasi = async (): Promise<void> => {
     const wasiDir: string = Path.join(npmDir, "wasm32-wasi");
 
@@ -161,18 +165,6 @@ const stageWasi = async (): Promise<void> => {
             source: Path.join(wasiDir, fileName),
         });
     }
-
-    const nodeModulesTarget: string = Path.join(distDir, "node_modules");
-
-    await clear(nodeModulesTarget);
-
-    await Fsp.symlink(
-        Path.join(wasiDir, "node_modules"),
-        nodeModulesTarget,
-        process.platform === "win32" ? "junction" : "dir",
-    );
-
-    staged.push(nodeModulesTarget);
 };
 
 let exitCleanupRegistered: boolean = false;

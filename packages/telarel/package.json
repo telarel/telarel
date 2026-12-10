@@ -63,6 +63,9 @@
         "ts-vista": "~0.2.3"
     },
     "devDependencies": {
+        "@emnapi/core": "catalog:napi",
+        "@emnapi/runtime": "catalog:napi",
+        "@napi-rs/wasm-runtime": "catalog:napi",
         "oxc-transform": "0.162.0"
     },
     "optionalDependencies": {

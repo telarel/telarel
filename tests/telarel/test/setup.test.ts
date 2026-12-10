@@ -1,8 +1,25 @@
 import type { PackageManifest } from "#/functions/setup";
 
+import { spawnSync } from "node:child_process";
+import * as Path from "node:path";
+import * as Url from "node:url";
+
 import { describe, expect, it } from "vitest";
 
 import { isLockError, selectPlatformPackages } from "#/functions/setup";
+
+const testDir: string = Path.dirname(Url.fileURLToPath(import.meta.url));
+
+const bindingDir: string = Path.resolve(
+    testDir,
+    "..",
+    "..",
+    "..",
+    "packages",
+    "telarel",
+    "dist",
+    "binding",
+);
 
 const manifest = (
     directory: string,
@@ -124,5 +141,25 @@ describe("isLockError", (): void => {
     it("ignores non-error values", (): void => {
         expect(isLockError("EPERM")).toBe(false);
         expect(isLockError(void 0)).toBe(false);
+    });
+});
+
+describe("WASI runtime resolution", (): void => {
+    it("resolves from the binding directory without NODE_PATH", (): void => {
+        const result = spawnSync(
+            process.execPath,
+            [
+                "--input-type=module",
+                "--eval",
+                "await import('@napi-rs/wasm-runtime');",
+            ],
+            {
+                cwd: bindingDir,
+                env: { ...process.env, NODE_PATH: void 0 },
+                stdio: "inherit",
+            },
+        );
+
+        expect(result.status).toBe(0);
     });
 });
