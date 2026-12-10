@@ -132,7 +132,7 @@ export class Ast {
 /**
  * The internal mutation marker for {@link Ast}.
  */
-// oxlint-disable-next-line typescript/consistent-type-definitions
+// oxlint-disable-next-line typescript/consistent-type-definitions, typescript/no-unsafe-declaration-merging
 export interface Ast {
     /**
      * Reports whether {@link Ast.mutate} has been called on this instance.
