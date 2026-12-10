@@ -19,6 +19,8 @@ pub fn js_source_map_to_owned(map: &JsSourceMap) -> anyhow::Result<SourceMap> {
         names: map.names.clone(),
         debug_id: None,
         ignore_list: map.ignore_list.clone(),
+        scopes: None,
+        ranges: None,
     };
 
     oxc_sourcemap::SourceMap::from_json(json).map_err(anyhow::Error::msg)

@@ -71,6 +71,8 @@ mod tests {
             names: vec![String::from("a")],
             debug_id: None,
             ignore_list: Some(vec![0]),
+            scopes: None,
+            ranges: None,
         };
         let converted: JsSourceMap = to_js_source_map(json);
 
@@ -99,6 +101,8 @@ mod tests {
             names: Vec::new(),
             debug_id: None,
             ignore_list: None,
+            scopes: None,
+            ranges: None,
         };
         let converted: JsSourceMap = to_js_source_map(json);
 
@@ -117,6 +121,8 @@ mod tests {
             names: Vec::new(),
             debug_id: None,
             ignore_list: None,
+            scopes: None,
+            ranges: None,
         };
         let converted: JsSourceMap = to_js_source_map(json);
 
@@ -143,6 +149,8 @@ mod tests {
             names: Vec::new(),
             debug_id: None,
             ignore_list: None,
+            scopes: None,
+            ranges: None,
         };
         let source_map: OxcSourceMap<'static> =
             OxcSourceMap::from_json(json).unwrap();
@@ -174,6 +182,8 @@ mod tests {
             names: Vec::new(),
             debug_id: Some(String::from("debug-1234")),
             ignore_list: None,
+            scopes: None,
+            ranges: None,
         };
         let converted: JsSourceMap = to_js_source_map(json);
 
@@ -193,6 +203,8 @@ mod tests {
             names: vec![String::from("a")],
             debug_id: None,
             ignore_list: None,
+            scopes: None,
+            ranges: None,
         };
         let source_map: OxcSourceMap<'static> =
             OxcSourceMap::from_json(json).unwrap();

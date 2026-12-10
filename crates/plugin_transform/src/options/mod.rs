@@ -9,10 +9,8 @@ pub mod typescript;
 use std::path::Path;
 
 use oxc::diagnostics::Diagnostics;
-use oxc::transformer::Engine;
 use oxc::transformer::EngineTargets;
 use oxc::transformer::TransformOptions as OxcTransformOptions;
-use oxc_compat::Version;
 use oxc_transformer_plugins::{
     InjectGlobalVariablesConfig, ReplaceGlobalDefinesConfig,
 };
@@ -89,15 +87,9 @@ impl TransformOptions {
             return None;
         }
 
-        let mut engine_targets: EngineTargets = EngineTargets::default();
-
-        for target in targets {
-            let (engine, version): (Engine, Version) = target.resolve();
-
-            engine_targets.insert(engine, version);
-        }
-
-        Some(engine_targets)
+        Some(EngineTargets::new(
+            targets.iter().map(|target| target.resolve()).collect(),
+        ))
     }
 
     pub(crate) fn resolve(&self) -> OxcTransformOptions {
@@ -561,9 +553,9 @@ mod tests {
 
     #[test]
     fn test_resolve_oxc_env_kept_when_targets_empty() {
-        let mut engine_targets: EngineTargets = EngineTargets::default();
-
-        engine_targets.insert(Engine::Es, Version(2016, 0, 0));
+        let engine_targets: EngineTargets =
+            TransformOptions::engine_targets(&[TransformTarget::Es2016])
+                .expect("targets");
 
         let env: oxc::transformer::EnvOptions =
             oxc::transformer::EnvOptions::from(engine_targets);
@@ -584,9 +576,9 @@ mod tests {
 
     #[test]
     fn test_resolve_targets_win_over_oxc_env() {
-        let mut engine_targets: EngineTargets = EngineTargets::default();
-
-        engine_targets.insert(Engine::Es, Version(2016, 0, 0));
+        let engine_targets: EngineTargets =
+            TransformOptions::engine_targets(&[TransformTarget::Es2016])
+                .expect("targets");
 
         let env: oxc::transformer::EnvOptions =
             oxc::transformer::EnvOptions::from(engine_targets);
