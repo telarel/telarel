@@ -175,6 +175,9 @@ type RawEndArgs = { error?: string };
 
 type RawHookMeta = { order?: "pre" | "post" };
 
+/**
+ * The binding-side descriptor for a plugin with JavaScript hook functions.
+ */
 type RawHookPlugin = {
     name: string;
     options?: (args: RawOptionsArgs) => Promise<RawOptionsOutput | null>;
@@ -204,12 +207,19 @@ type RawHookPlugin = {
     endMeta?: RawHookMeta;
 };
 
+/**
+ * The binding-side descriptor for a builtin plugin, which the Rust side
+ * resolves natively by name.
+ */
 type RawBuiltinPlugin = {
     __builtin: true;
     name: string;
     options?: unknown;
 };
 
+/**
+ * The binding-side plugin descriptor accepted by the bridge.
+ */
 type RawPlugin = RawHookPlugin | RawBuiltinPlugin;
 
 type RawTransformBatchArgs = RawAstArgs & {
@@ -1135,5 +1145,5 @@ const toRawPlugins = async ({
     return added;
 };
 
-export type { RawPlugin };
+export type { RawBuiltinPlugin, RawHookPlugin, RawPlugin };
 export { isAst, toAstInput, toRawPlugin, toRawPlugins };
