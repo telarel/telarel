@@ -43,8 +43,8 @@ importers:
         specifier: ~0.6.0
         version: 0.6.0(tsdown@0.23.10(typescript@7.0.2))
       '@decimalturn/toml-patch':
-        specifier: ^3.3.5
-        version: 3.3.5
+        specifier: ^3.3.6
+        version: 3.3.6
       '@emnapi/core':
         specifier: 2.0.0-beta.6
         version: 2.0.0-beta.6
@@ -276,8 +276,8 @@ packages:
   '@chevrotain/utils@13.2.0':
     resolution: {integrity: sha512-SzKYY68rseOrb9KILVzPsl6SjkQtdWw01SRGB5aCVI5kFcHltQsOYV3JB0Ffst72DgkvHCyDQ0NLwxtmCCf97Q==}
 
-  '@decimalturn/toml-patch@3.3.5':
-    resolution: {integrity: sha512-wDpbuGijCxafoiTksxv8K85f/7KwRyd3+YegiwU5f3ztBZ7mr9YhA8J8wKq1lQmcXMuun2/cukTUQ5Rd+eJJ1g==}
+  '@decimalturn/toml-patch@3.3.6':
+    resolution: {integrity: sha512-x73HVxlKdeiM7bXkMbnfx/DrT8+T2Yao8YDLBTv+k/YlhBJFad+FbbX5olzjwveqUTyA2doJiUZXy7yI3V+QPg==}
     engines: {node: '>=16'}
 
   '@emnapi/core@2.0.0-beta.6':
@@ -3793,7 +3793,7 @@ snapshots:
 
   '@chevrotain/utils@13.2.0': {}
 
-  '@decimalturn/toml-patch@3.3.5': {}
+  '@decimalturn/toml-patch@3.3.6': {}
 
   '@emnapi/core@2.0.0-beta.6':
     dependencies:

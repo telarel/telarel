@@ -6,7 +6,7 @@
         "@apst/oxlint": "~0.5.0",
         "@apst/tsconfig": "~1.0.0",
         "@apst/tsdown": "~0.6.0",
-        "@decimalturn/toml-patch": "^3.3.5",
+        "@decimalturn/toml-patch": "^3.3.6",
         "@emnapi/core": "catalog:napi",
         "@emnapi/runtime": "catalog:napi",
         "@napi-rs/cli": "catalog:napi",
