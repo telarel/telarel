@@ -15,7 +15,7 @@
         "@types/react": "^19.3.3",
         "consola": "^3.4.2",
         "emnapi": "catalog:napi",
-        "oxfmt": "~0.82.0",
+        "oxfmt": "~0.83.0",
         "oxlint": "^1.97.0",
         "oxlint-tsgolint": "^7.0.2009",
         "tsdown": "~0.23.10",
