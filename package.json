@@ -12,7 +12,7 @@
         "@napi-rs/cli": "catalog:napi",
         "@oxc-project/runtime": "0.162.0",
         "@types/node": "^26.6.12",
-        "@types/react": "^19.3.3",
+        "@types/react": "^19.3.4",
         "consola": "^3.4.2",
         "emnapi": "catalog:napi",
         "oxfmt": "~0.83.0",
