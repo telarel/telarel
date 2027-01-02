@@ -113,8 +113,8 @@ importers:
         specifier: 17.0.1
         version: 17.0.1(@types/mdx@2.0.14)(@types/react@19.3.4)(fumadocs-core@17.0.1(@fumari/oxc-wasm@0.1.0(@oxc-project/types@0.162.0))(@mdx-js/mdx@3.1.1)(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.4)(lucide-react@1.93.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)(takumi-js@2.26.1(csstype@3.2.3)(react@19.3.1))
       fumapress:
-        specifier: ^2.2.0
-        version: 2.2.0(3683c5a704c2a0c07e737faa58a90095)
+        specifier: ^2.2.3
+        version: 2.2.3(3683c5a704c2a0c07e737faa58a90095)
       lucide-react:
         specifier: ^1.93.0
         version: 1.93.0(@types/react@19.3.4)(react@19.3.1)
@@ -177,62 +177,6 @@ importers:
       oxc-transform:
         specifier: 0.162.0
         version: 0.162.0
-    optionalDependencies:
-      '@telarel/binding-darwin-arm64':
-        specifier: workspace:*
-        version: link:npm/darwin-arm64
-      '@telarel/binding-darwin-x64':
-        specifier: workspace:*
-        version: link:npm/darwin-x64
-      '@telarel/binding-linux-arm64-gnu':
-        specifier: workspace:*
-        version: link:npm/linux-arm64-gnu
-      '@telarel/binding-linux-arm64-musl':
-        specifier: workspace:*
-        version: link:npm/linux-arm64-musl
-      '@telarel/binding-linux-x64-gnu':
-        specifier: workspace:*
-        version: link:npm/linux-x64-gnu
-      '@telarel/binding-linux-x64-musl':
-        specifier: workspace:*
-        version: link:npm/linux-x64-musl
-      '@telarel/binding-wasm32-wasi':
-        specifier: workspace:*
-        version: link:npm/wasm32-wasi
-      '@telarel/binding-win32-arm64-msvc':
-        specifier: workspace:*
-        version: link:npm/win32-arm64-msvc
-      '@telarel/binding-win32-x64-msvc':
-        specifier: workspace:*
-        version: link:npm/win32-x64-msvc
-
-  packages/telarel/npm/darwin-arm64: {}
-
-  packages/telarel/npm/darwin-x64: {}
-
-  packages/telarel/npm/linux-arm64-gnu: {}
-
-  packages/telarel/npm/linux-arm64-musl: {}
-
-  packages/telarel/npm/linux-x64-gnu: {}
-
-  packages/telarel/npm/linux-x64-musl: {}
-
-  packages/telarel/npm/wasm32-wasi:
-    dependencies:
-      '@emnapi/core':
-        specifier: 2.0.0-beta.6
-        version: 2.0.0-beta.6
-      '@emnapi/runtime':
-        specifier: 2.0.0-beta.6
-        version: 2.0.0-beta.6
-      '@napi-rs/wasm-runtime':
-        specifier: 1.3.0
-        version: 1.3.0(@emnapi/core@2.0.0-beta.6)(@emnapi/runtime@2.0.0-beta.6)
-
-  packages/telarel/npm/win32-arm64-msvc: {}
-
-  packages/telarel/npm/win32-x64-msvc: {}
 
   tests/telarel:
     dependencies:
@@ -2590,8 +2534,8 @@ packages:
       takumi-js:
         optional: true
 
-  fumapress@2.2.0:
-    resolution: {integrity: sha512-NcyAEDS2dEEYFUF+U4bUtb5pkD6AetWFCnku/327eHa7hbKMA42hYU9CtCYDMjxenw5kBqCJ1Igo8i0fKuBG0w==}
+  fumapress@2.2.3:
+    resolution: {integrity: sha512-ESJ6adHQy/ehlLXfFOwbhH79nrEQ5skJuqIYw2/fB5m+e9OsEvaQnsn0vO+MZEiDjS25VMquw8H/+FOT0hfW+g==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -4851,7 +4795,7 @@ snapshots:
 
   '@vitejs/plugin-react@6.1.2(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      '@rolldown/pluginutils': 1.0.1
+      '@rolldown/pluginutils': 1.1.2
       vite: 8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
 
   '@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
@@ -5385,7 +5329,7 @@ snapshots:
       - date-fns
       - tailwindcss
 
-  fumapress@2.2.0(3683c5a704c2a0c07e737faa58a90095):
+  fumapress@2.2.3(3683c5a704c2a0c07e737faa58a90095):
     dependencies:
       '@fumapress/core': 0.4.2(@types/react@19.3.4)(fumadocs-core@17.0.1(@fumari/oxc-wasm@0.1.0(@oxc-project/types@0.162.0))(@mdx-js/mdx@3.1.1)(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.4)(lucide-react@1.93.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7))(fumadocs-ui@17.0.1(@types/mdx@2.0.14)(@types/react@19.3.4)(fumadocs-core@17.0.1(@fumari/oxc-wasm@0.1.0(@oxc-project/types@0.162.0))(@mdx-js/mdx@3.1.1)(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.4)(lucide-react@1.93.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)(takumi-js@2.26.1(csstype@3.2.3)(react@19.3.1)))(react@19.3.1)(takumi-js@2.26.1(csstype@3.2.3)(react@19.3.1))
       fumadocs-core: 17.0.1(@fumari/oxc-wasm@0.1.0(@oxc-project/types@0.162.0))(@mdx-js/mdx@3.1.1)(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.4)(lucide-react@1.93.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
