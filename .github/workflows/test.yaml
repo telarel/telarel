@@ -52,9 +52,7 @@ jobs:
 
             - name: Prebuild
               run: |
-                  just i
-                  just create-npm-dirs
-                  just i
+                  just boot
                   just build
 
             - name: Run tests

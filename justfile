@@ -49,6 +49,12 @@ i:
 if:
     pnpm install --frozen-lockfile
 
+# Bootstrap the project from a clean checkout
+boot:
+    pnpm install --no-frozen-lockfile --no-optional --filter .
+    just create-npm-dirs
+    just i
+
 # Format Rust code
 fmt-rs:
     cargo fmt

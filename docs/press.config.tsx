@@ -1,5 +1,3 @@
-import type { DocMacroOptions } from "fumadocs-mdx/macro";
-
 import { lucideIconsPlugin } from "fumadocs-core/source/plugins/lucide-icons";
 import { defineDocs } from "fumadocs-mdx/macro";
 import { HomeLayout } from "fumadocs-ui/layouts/home";
@@ -8,17 +6,15 @@ import { linkValidationPlugin } from "fumapress/plugins/link-validation";
 
 import { SiteFooter } from "#/components/site-footer";
 
-const configDocs = {
-    async: true,
-    lastModified: true, // lastModified -> RSS dates + page footer
-    postprocess: {
-        includeProcessedMarkdown: true, // required by the llms.txt plugin
-    },
-} as const satisfies DocMacroOptions;
-
 const docs = defineDocs({
     dir: "content",
-    docs: configDocs,
+    docs: {
+        async: true,
+        lastModified: true, // lastModified -> RSS dates + page footer
+        postprocess: {
+            includeProcessedMarkdown: true, // required by the llms.txt plugin
+        },
+    },
 });
 
 export const app = createPress(docs.toFumadocsSource(), {
@@ -67,14 +63,8 @@ export default app.config({
             // The Home layout is not a `renderDefault()` option,
             // and `/` must stay a content page.
             if (props.page.path === "index.mdx") {
-                const {
-                    nav,
-                    links,
-                    githubUrl,
-                    i18n,
-                    themeSwitch,
-                    searchToggle,
-                } = props.layoutProps;
+                const { nav, links, githubUrl, themeSwitch, searchToggle } =
+                    props.layoutProps;
 
                 return (
                     <HomeLayout
@@ -82,7 +72,6 @@ export default app.config({
                             nav,
                             links,
                             githubUrl,
-                            i18n,
                             themeSwitch,
                             searchToggle,
                         }}

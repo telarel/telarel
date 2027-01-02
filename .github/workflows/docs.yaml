@@ -54,7 +54,7 @@ jobs:
                   auto-install: false
 
             - name: Install
-              run: just i
+              run: just boot
 
             - name: Build docs
               run: just build-docs
